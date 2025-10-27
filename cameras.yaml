@@ -1,0 +1,18 @@
+out_right:
+  detection_area:
+    - [[0, 80], [854, 150]]
+
+
+out_left:
+  detection_area:
+    - [[0, 240], [854, 240]]
+
+in_left:
+  detection_area:
+    - [[600, 0], [600, 125]]
+    - [[600, 125], [854, 480]]
+    - [[320, 125], [600, 125]]
+
+in_right:
+  detection_area:
+    - [[200, 480], [200, 0]]

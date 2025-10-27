@@ -1,0 +1,52 @@
+{
+  "info": {
+    "description": "Custom dataset created with Image Annotation Tool",
+    "url": "",
+    "version": "1.0",
+    "year": 2025,
+    "contributor": "Image Annotation Tool",
+    "date_created": "2025-08-24T12:11:45.149551"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "Unknown License",
+      "url": ""
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "width": 800,
+      "height": 600,
+      "file_name": "frame_000000.jpg",
+      "license": 1,
+      "flickr_url": "",
+      "coco_url": "",
+      "date_captured": "2025-08-24T12:11:45.149554"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "car",
+      "supercategory": "object"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "segmentation": [],
+      "area": 84920,
+      "bbox": [
+        155,
+        121.30000305175781,
+        386,
+        220
+      ],
+      "iscrowd": 0
+    }
+  ]
+}

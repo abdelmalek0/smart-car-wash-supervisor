@@ -1,0 +1,96 @@
+{"info": {
+      "year": "2025",
+      "version": "1",
+      "description": "Private dataset created at Smartprints KSA. Not for distribution or public use.",
+      "contributor": "Abdelmalek Djamaa",
+      "url": "https://smartprints-ksa.com/",
+      "date_created": "2025-08-31T11:11:20+00:00"
+   },
+   "licenses": [
+      {
+         "id": 1,
+         "url": "https://smartprints-ksa.com/license",
+         "name": "Private License - Internal use only by Smartprints KSA"
+      }
+   ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "frame_0_cam01_cam01__frame_000000_0.jpg",
+      "width": 468,
+      "height": 275
+    },
+    {
+      "id": 2,
+      "file_name": "frame_0_cam01_cam01__frame_000140_0.jpg",
+      "width": 315,
+      "height": 216
+    },
+    {
+      "id": 3,
+      "file_name": "frame_0_cam01_cam01__frame_000160_0.jpg",
+      "width": 330,
+      "height": 213
+    },
+    {
+      "id": 4,
+      "file_name": "frame_0_cam01_cam01__frame_000200_0.jpg",
+      "width": 467,
+      "height": 276
+    },
+    {
+      "id": 5,
+      "file_name": "frame_0_cam01_cam01__frame_000280_0.jpg",
+      "width": 468,
+      "height": 272
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        192,
+        90,
+        101,
+        103
+      ],
+      "area": 10403,
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        193,
+        88,
+        99,
+        107
+      ],
+      "area": 10593,
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        191,
+        85,
+        103,
+        107
+      ],
+      "area": 11021,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "open_door",
+      "supercategory":"open_door"
+    }
+  ]
+}

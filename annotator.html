@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Annotation Tool</title>
+  <style>
+    canvas { border: 1px solid black; cursor: crosshair; }
+  </style>
+</head>
+<body>
+  <h2>Upload Image with YOLO Annotations</h2>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <input type="file" name="yolo">
+    <button type="submit">Upload</button>
+  </form>
+  <hr>
+  <h2>Annotate</h2>
+  <select id="imageList"></select>
+  <button onclick="loadImage()">Load</button>
+  <br><br>
+  <canvas id="canvas"></canvas>
+  <br>
+  <button onclick="save()">Save</button>
+  <button onclick="window.location='/export/coco'">Export COCO</button>
+
+<script>
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+let img = new Image();
+let filename = "";
+let bboxes = [];
+let startX, startY, drawing = false;
+
+async function loadImage() {
+  filename = document.getElementById("imageList").value;
+  img.src = "/uploads/" + filename;
+  img.onload = async () => {
+    canvas.width = img.width;
+    canvas.height = img.height;
+    ctx.drawImage(img, 0, 0);
+    let res = await fetch("/annotations/" + filename);
+    let data = await res.json();
+    bboxes = data.bboxes || [];
+    redraw();
+  }
+}
+
+function redraw() {
+  ctx.drawImage(img, 0, 0);
+  ctx.strokeStyle = "red";
+  bboxes.forEach(b => {
+    ctx.strokeRect(b.x * img.width, b.y * img.height, b.w * img.width, b.h * img.height);
+    ctx.fillText("class " + b.class, b.x * img.width, b.y * img.height - 5);
+  });
+}
+
+canvas.onmousedown = (e) => {
+  startX = e.offsetX; startY = e.offsetY;
+  drawing = true;
+}
+canvas.onmouseup = (e) => {
+  if (!drawing) return;
+  let x = Math.min(startX, e.offsetX) / img.width;
+  let y = Math.min(startY, e.offsetY) / img.height;
+  let w = Math.abs(e.offsetX - startX) / img.width;
+  let h = Math.abs(e.offsetY - startY) / img.height;
+  let cls = prompt("Enter class id:", "0");
+  if (cls !== null) bboxes.push({x, y, w, h, class: parseInt(cls)});
+  drawing = false;
+  redraw();
+}
+
+async function save() {
+  await fetch("/annotations/" + filename, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({bboxes})
+  });
+  alert("Saved!");
+}
+
+async function loadImages() {
+  let res = await fetch("/");
+  let html = await res.text();
+  let parser = new DOMParser();
+  let doc = parser.parseFromString(html, "text/html");
+  let imgs = Array.from(doc.querySelectorAll("option")).map(o => o.value);
+  let sel = document.getElementById("imageList");
+  imgs.forEach(i => {
+    let opt = document.createElement("option");
+    opt.value = i;
+    opt.innerText = i;
+    sel.appendChild(opt);
+  });
+}
+window.onload = loadImages;
+</script>
+</body>
+</html>
